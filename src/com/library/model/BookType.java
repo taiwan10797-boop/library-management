@@ -1,13 +1,14 @@
 package com.library.model;
 
-public class BookType {
+public enum BookType {
 
      /** 紙本書：借期 14 天、逾期每天 5 元、有份數限制。 */
-    PAPER("紙本書", 14, 5, true, false),
+    PAPER("紙本書", 14, 5, true),
     /** 電子書：借期 7 天、到期自動回收無罰金、不限份數可多人同借。 */
     EBOOK("電子書", 7, 0, false),
     /** 有聲書：借期 10 天、逾期每天 3 元、有份數限制。 */
     AUDIO("有聲書", 10, 3, true);
+
     private final String label;
     private final int loanDays;
     private final int finePerDay;
