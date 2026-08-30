@@ -1,10 +1,6 @@
 package com.library.ui;
 
 import java.util.List;
-<<<<<<< HEAD
-=======
-import com.library.dao.BookDAO;
->>>>>>> b22fe71a1b34c09db551377502bd0c1a3d9444fa
 import com.library.exception.LibraryException;
 import com.library.model.Book;
 import com.library.model.BookType;
@@ -14,14 +10,8 @@ public class BookMenu {
 
     private final BookService bookService;
 
-<<<<<<< HEAD
     public BookMenu(BookService bookService) {
          this.bookService = bookService;
-=======
-    public BookMenu() {
-         BookDAO bookDao = new BookDAO();
-         this.bookService = new BookService(bookDao);
->>>>>>> b22fe71a1b34c09db551377502bd0c1a3d9444fa
     }
 
     public void bookMenu() {
@@ -38,11 +28,7 @@ public class BookMenu {
                 case "1" -> addBook();
                 case "2" -> findBookByIsbn();
                 case "3" -> listBooks();
-<<<<<<< HEAD
                 case "4" -> searchBooks();
-=======
-                case "4" -> System.out.println("To Do ....");
->>>>>>> b22fe71a1b34c09db551377502bd0c1a3d9444fa
                 case "9" -> {
                     return;
                 }
@@ -77,7 +63,6 @@ public class BookMenu {
         printBookList(bookService.listAll());
     }
 
-<<<<<<< HEAD
     private void searchBooks() {
         System.out.println("（直接按 Enter 代表該條件不限）");
         String title = InputHandler.inputOptional("書名關鍵字");
@@ -85,8 +70,6 @@ public class BookMenu {
         BookType type = InputHandler.inputOptionalBookType();
         printBookList(bookService.search(title, author, type));
     }
-=======
->>>>>>> b22fe71a1b34c09db551377502bd0c1a3d9444fa
     
     private void printBookList(List<Book> books) {
         if (books.isEmpty()) {
@@ -96,8 +79,4 @@ public class BookMenu {
         System.out.println("共 " + books.size() + " 筆：");
         books.forEach(b -> System.out.println("  " + b));
     }
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> b22fe71a1b34c09db551377502bd0c1a3d9444fa

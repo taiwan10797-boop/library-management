@@ -11,8 +11,4 @@ public class DataAccessException extends LibraryException {
         super(message);
         initCause(cause);
     }
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> b22fe71a1b34c09db551377502bd0c1a3d9444fa

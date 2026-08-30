@@ -3,11 +3,7 @@ package com.library.service;
 import com.library.dao.BookDAO;
 import com.library.exception.DuplicateIsbnException;
 import com.library.model.Book;
-<<<<<<< HEAD
 import com.library.model.BookType;
-
-=======
->>>>>>> b22fe71a1b34c09db551377502bd0c1a3d9444fa
 import java.util.List;
 import java.util.Optional;
 
@@ -60,22 +56,14 @@ public class BookService {
         return bookDao.findAll();
     }
 
-<<<<<<< HEAD
-    
     /** 組合條件查詢（F5）。 */
     public List<Book> search(String title, String author, BookType type) {
         return bookDao.search(title, author, type);
     }
-=======
->>>>>>> b22fe71a1b34c09db551377502bd0c1a3d9444fa
 
     private void requireText(String value, String message) {
         if (value == null || value.isBlank()) {
             throw new IllegalArgumentException(message);
         }
     }
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> b22fe71a1b34c09db551377502bd0c1a3d9444fa

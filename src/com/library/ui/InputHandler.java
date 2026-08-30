@@ -27,7 +27,6 @@ public class InputHandler {
             try {
                 return Integer.parseInt(input(label));
             } catch (NumberFormatException e) {
-<<<<<<< HEAD
                 System.out.println("✘ 請輸入整數");
             }
         }
@@ -38,8 +37,6 @@ public class InputHandler {
             try {
                 return Long.parseLong(input(label));
             } catch (NumberFormatException e) {
-=======
->>>>>>> b22fe71a1b34c09db551377502bd0c1a3d9444fa
                 System.out.println("✘ 請輸入數字");
             }
         }
@@ -84,8 +81,4 @@ public class InputHandler {
             }
         }
     }
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> b22fe71a1b34c09db551377502bd0c1a3d9444fa
