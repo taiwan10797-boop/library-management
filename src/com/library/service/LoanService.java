@@ -3,10 +3,12 @@ package com.library.service;
 import com.library.dao.BookDAO;
 import com.library.dao.LoanDAO;
 import com.library.dao.MemberDAO;
+import com.library.exception.AlreadyRenewedException;
 import com.library.exception.BookNotAvailableException;
 import com.library.exception.BorrowLimitExceededException;
 import com.library.exception.EntityNotFoundException;
 import com.library.exception.OverdueBlockException;
+import com.library.exception.RenewalNotAllowedException;
 import com.library.model.Book;
 import com.library.model.Loan;
 import com.library.model.Member;
@@ -101,6 +103,51 @@ public class LoanService {
             bookDao.incrementAvailable(book.getId());
         }
         return new ReturnResult(loan, overdueDays, fine);
+    }
+
+    /**
+     * 續借書籍。
+     * <p>校驗規則：
+     * 1. 該會員身份具備續借資格（學生不可續借，教職員可續借 7 天）。
+     * 2. 每筆借閱僅限續借一次。
+     * 3. 借閱未逾期（已逾期不得續借）。
+     * 4. 會員名下無其他逾期未還書籍。
+     *
+     * @param loanId 借閱單 id
+     * @return 續借後的 Loan 物件
+     */
+    public Loan renew(long loanId) {
+        Loan loan = loanDao.findActiveById(loanId)
+                .orElseThrow(() -> new EntityNotFoundException("找不到未歸還的借閱紀錄 id=" + loanId));
+        Member member = memberDao.findById(loan.getMemberId())
+                .orElseThrow(() -> new EntityNotFoundException("找不到借閱對應的會員 id=" + loan.getMemberId()));
+
+        // 檢查 1：會員身份是否具備續借資格（學生 0 天不可續借）
+        if (!member.canRenew()) {
+            throw new RenewalNotAllowedException(
+                    String.format("%s（%s）身份不具備續借資格", member.getName(), member.getType().label()));
+        }
+
+        // 檢查 2：是否已續借過
+        if (loan.hasRenewed()) {
+            throw new AlreadyRenewedException(loanId);
+        }
+
+        // 檢查 3：到期前才可續借（已逾期不可續借）
+        LocalDate today = LocalDate.now();
+        if (loan.isOverdue(today)) {
+            throw new RenewalNotAllowedException("該書籍已逾期，無法續借，請直接辦理歸還");
+        }
+
+        // 檢查 4：逾期封鎖檢查（若會員有名下其他逾期書籍則不可續借）
+        if (loanDao.hasOverdue(member.getId())) {
+            throw new OverdueBlockException(member);
+        }
+
+        // 執行續借並更新到期日與續借次數
+        loan.renew(member.renewalDays());
+        loanDao.update(loan);
+        return loan;
     }
 
     /** 全部未歸還的借閱紀錄。 */

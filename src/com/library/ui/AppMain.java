@@ -14,9 +14,13 @@ public class AppMain {
     private final LoanService loanService;
 
     public AppMain() {
-        this.bookService = new BookService(new BookDAO());
-        this.memberService = new MemberService(new MemberDAO());
-        this.loanService = new LoanService(new BookDAO(), new MemberDAO(), new LoanDAO());
+        BookDAO bookDao = new BookDAO();
+        MemberDAO memberDao = new MemberDAO();
+        LoanDAO loanDao = new LoanDAO();
+
+        this.bookService = new BookService(bookDao);
+        this.memberService = new MemberService(memberDao);
+        this.loanService = new LoanService(bookDao, memberDao, loanDao);
     }
 
     public static void main(String[] args) {

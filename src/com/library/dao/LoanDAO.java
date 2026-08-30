@@ -25,8 +25,8 @@ public class LoanDAO {
     /** 新增借閱紀錄，回填主鍵並回傳同一物件。 */
     public Loan insert(Loan loan) {
         String sql = """
-                INSERT INTO loans (book_id, member_id, loan_date, due_date, return_date, fine)
-                VALUES (?, ?, ?, ?, ?, ?)""";
+                INSERT INTO loans (book_id, member_id, loan_date, due_date, return_date, fine, renew_count)
+                VALUES (?, ?, ?, ?, ?, ?, ?)""";
         try (Connection conn = DBUtil.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql,
                      Statement.RETURN_GENERATED_KEYS)) {
@@ -37,6 +37,7 @@ public class LoanDAO {
             ps.setDate(5, loan.getReturnDate() == null
                     ? null : Date.valueOf(loan.getReturnDate()));
             ps.setBigDecimal(6, loan.getFine());
+            ps.setInt(7, loan.getRenewCount());
             ps.executeUpdate();
             try (ResultSet keys = ps.getGeneratedKeys()) {
                 if (keys.next()) {
@@ -49,15 +50,17 @@ public class LoanDAO {
         }
     }
 
-    /** 更新借閱紀錄（歸還時寫入 return_date 與 fine）。 */
+    /** 更新借閱紀錄（續借或歸還時更新到期日、歸還日、罰金與續借次數）。 */
     public void update(Loan loan) {
-        String sql = "UPDATE loans SET return_date = ?, fine = ? WHERE id = ?";
+        String sql = "UPDATE loans SET due_date = ?, return_date = ?, fine = ?, renew_count = ? WHERE id = ?";
         try (Connection conn = DBUtil.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setDate(1, loan.getReturnDate() == null
+            ps.setDate(1, Date.valueOf(loan.getDueDate()));
+            ps.setDate(2, loan.getReturnDate() == null
                     ? null : Date.valueOf(loan.getReturnDate()));
-            ps.setBigDecimal(2, loan.getFine());
-            ps.setLong(3, loan.getId());
+            ps.setBigDecimal(3, loan.getFine());
+            ps.setInt(4, loan.getRenewCount());
+            ps.setLong(5, loan.getId());
             ps.executeUpdate();
         } catch (SQLException e) {
             throw new DataAccessException("更新借閱紀錄失敗", e);
@@ -193,6 +196,7 @@ public class LoanDAO {
     private Loan mapRow(ResultSet rs) throws SQLException {
         Date ret = rs.getDate("return_date");
         BigDecimal fine = rs.getBigDecimal("fine");
+        int renewCount = rs.getInt("renew_count");
         return new Loan(
                 rs.getLong("id"),
                 rs.getLong("book_id"),
@@ -200,6 +204,7 @@ public class LoanDAO {
                 rs.getDate("loan_date").toLocalDate(),
                 rs.getDate("due_date").toLocalDate(),
                 ret == null ? null : ret.toLocalDate(),
-                fine == null ? BigDecimal.ZERO : fine);
+                fine == null ? BigDecimal.ZERO : fine,
+                renewCount);
     }
 }

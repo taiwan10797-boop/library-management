@@ -27,6 +27,16 @@ public class InputHandler {
             try {
                 return Integer.parseInt(input(label));
             } catch (NumberFormatException e) {
+                System.out.println("✘ 請輸入整數");
+            }
+        }
+    }
+
+    public static long inputLong(String label) {
+        while (true) {
+            try {
+                return Long.parseLong(input(label));
+            } catch (NumberFormatException e) {
                 System.out.println("✘ 請輸入數字");
             }
         }

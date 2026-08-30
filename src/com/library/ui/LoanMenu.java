@@ -24,11 +24,13 @@ public class LoanMenu {
                      1. 借書
                      2. 還書
                      3. 未歸還清單
+                     4. 續借書籍
                      9. 回上層""");
             switch (InputHandler.input("請選擇")) {
                 case "1" -> borrow();
                 case "2" -> returnBook();
                 case "3" -> listActiveLoans();
+                case "4" -> renew();
                 case "9" -> {
                     return;
                 }
@@ -39,8 +41,8 @@ public class LoanMenu {
 
     private void borrow() {
         try {
-            long bookId = InputHandler.inputInt("書籍 id");
-            long memberId = InputHandler.inputInt("會員 id");
+            long bookId = InputHandler.inputLong("書籍 id");
+            long memberId = InputHandler.inputLong("會員 id");
             Loan loan = loanService.borrow(bookId, memberId);
             System.out.printf("✔ 借閱成功：借閱單 #%d，應還日 %s%n",
                     loan.getId(), loan.getDueDate());
@@ -51,7 +53,7 @@ public class LoanMenu {
 
     private void returnBook() {
         try {
-            long loanId = InputHandler.inputInt("借閱單 id");
+            long loanId = InputHandler.inputLong("借閱單 id");
             ReturnResult r = loanService.returnBook(loanId);
             if (r.isOverdue()) {
                 System.out.printf("✔ 還書完成：逾期 %d 天，罰金 %s 元%n",
@@ -64,6 +66,17 @@ public class LoanMenu {
         }
     }
 
+    private void renew() {
+        try {
+            long loanId = InputHandler.inputLong("借閱單 id");
+            Loan loan = loanService.renew(loanId);
+            System.out.printf("✔ 續借成功：借閱單 #%d，新應還日 %s（已續借 %d 次）%n",
+                    loan.getId(), loan.getDueDate(), loan.getRenewCount());
+        } catch (LibraryException | IllegalArgumentException e) {
+            System.out.println("✘ " + e.getMessage());
+        }
+    }
+
     private void listActiveLoans() {
         List<Loan> loans = loanService.listActiveLoans();
         if (loans.isEmpty()) {
@@ -71,7 +84,8 @@ public class LoanMenu {
             return;
         }
         System.out.println("未歸還共 " + loans.size() + " 筆：");
-        loans.forEach(l -> System.out.printf("  #%d 書 id=%d 會員 id=%d 應還 %s%n",
-                l.getId(), l.getBookId(), l.getMemberId(), l.getDueDate()));
+        loans.forEach(l -> System.out.printf("  #%d 書 id=%d 會員 id=%d 應還 %s%s%n",
+                l.getId(), l.getBookId(), l.getMemberId(), l.getDueDate(),
+                l.hasRenewed() ? "（已續借）" : ""));
     }
 }

@@ -44,6 +44,16 @@ public class Member {
         return type.extraDays();
     }
 
+    /** 續借天數。 */
+    public int renewalDays() {
+        return type.renewalDays();
+    }
+
+    /** 是否具備續借資格。 */
+    public boolean canRenew() {
+        return type.canRenew();
+    }
+
     // ── getter / setter ─────────────────────────────────────
 
     public long getId() {

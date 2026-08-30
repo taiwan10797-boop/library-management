@@ -18,6 +18,7 @@ public class Loan {
     private LocalDate dueDate;
     private LocalDate returnDate;   // null 代表未還
     private BigDecimal fine = BigDecimal.ZERO;
+    private int renewCount = 0;
 
     public Loan() {
     }
@@ -30,9 +31,15 @@ public class Loan {
         this.dueDate = dueDate;
     }
 
-    /** 從資料庫載入用：帶完整欄位。 */
+    /** 從資料庫載入用：帶完整欄位（預設未續借）。 */
     public Loan(long id, long bookId, long memberId, LocalDate loanDate,
                 LocalDate dueDate, LocalDate returnDate, BigDecimal fine) {
+        this(id, bookId, memberId, loanDate, dueDate, returnDate, fine, 0);
+    }
+
+    /** 從資料庫載入用：帶完整欄位含續借次數。 */
+    public Loan(long id, long bookId, long memberId, LocalDate loanDate,
+                LocalDate dueDate, LocalDate returnDate, BigDecimal fine, int renewCount) {
         this.id = id;
         this.bookId = bookId;
         this.memberId = memberId;
@@ -40,6 +47,7 @@ public class Loan {
         this.dueDate = dueDate;
         this.returnDate = returnDate;
         this.fine = fine == null ? BigDecimal.ZERO : fine;
+        this.renewCount = renewCount;
     }
 
     // ── 業務行為 ─────────────────────────────────────────────
@@ -47,6 +55,20 @@ public class Loan {
     /** 是否尚未歸還。 */
     public boolean isActive() {
         return returnDate == null;
+    }
+
+    /** 是否已續借過。 */
+    public boolean hasRenewed() {
+        return renewCount > 0;
+    }
+
+    /**
+     * 執行續借：延長應還日並增加續借次數。
+     * @param days 續借天數
+     */
+    public void renew(int days) {
+        this.dueDate = this.dueDate.plusDays(days);
+        this.renewCount++;
     }
 
     /**
@@ -77,6 +99,14 @@ public class Loan {
     }
 
     // ── getter / setter ─────────────────────────────────────
+
+    public int getRenewCount() {
+        return renewCount;
+    }
+
+    public void setRenewCount(int renewCount) {
+        this.renewCount = renewCount;
+    }
 
     public long getId() {
         return id;
