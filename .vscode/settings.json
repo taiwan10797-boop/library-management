@@ -1,5 +1,14 @@
 {
     "java.project.referencedLibraries": [
+<<<<<<< HEAD
         "lib/**/*.jar"
+=======
+        "lib/**/*.jar",
+        "/Users/ponpon/Desktop/mysql-connector-j-9.7.0/**/*.jar"
+    ],
+    "java.project.sourcePaths": [
+        "src",
+        "lib"
+>>>>>>> b22fe71a1b34c09db551377502bd0c1a3d9444fa
     ]
 }

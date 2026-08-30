@@ -1,5 +1,6 @@
 package com.library.ui;
 
+<<<<<<< HEAD
 import com.library.dao.BookDAO;
 import com.library.dao.LoanDAO;
 import com.library.dao.MemberDAO;
@@ -56,4 +57,11 @@ public class AppMain {
                  0. 離開""");
     }
 
+=======
+public class AppMain {
+    
+    public static void main(String[] args){
+        System.out.println("Hello World!");
+    }
+>>>>>>> b22fe71a1b34c09db551377502bd0c1a3d9444fa
 }

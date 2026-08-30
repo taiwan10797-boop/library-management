@@ -8,7 +8,10 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+<<<<<<< HEAD
 import java.sql.Statement;
+=======
+>>>>>>> b22fe71a1b34c09db551377502bd0c1a3d9444fa
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -28,6 +31,7 @@ public class BookDAO {
                 INSERT INTO books
                     (isbn, title, author, type, total_copies, available_copies)
                 VALUES (?, ?, ?, ?, ?, ?)""";
+<<<<<<< HEAD
         try (Connection conn = DBUtil.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, book.getIsbn());
@@ -45,6 +49,8 @@ public class BookDAO {
         } catch (SQLException e) {
             throw new DataAccessException("新增藏書失敗", e);
         }
+=======
+>>>>>>> b22fe71a1b34c09db551377502bd0c1a3d9444fa
     }
 
     /** 依主鍵查詢。 */
@@ -64,6 +70,7 @@ public class BookDAO {
     /** 依 ISBN 查詢（用於重複檢查）。 */
     public Optional<Book> findByIsbn(String isbn) {
         String sql = "SELECT * FROM books WHERE isbn = ?";
+<<<<<<< HEAD
         try (Connection conn = DBUtil.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, isbn);
@@ -73,6 +80,9 @@ public class BookDAO {
         } catch (SQLException e) {
             throw new DataAccessException("依 ISBN 查詢藏書失敗", e);
         }
+=======
+        return null;
+>>>>>>> b22fe71a1b34c09db551377502bd0c1a3d9444fa
     }
 
     /** 全部藏書，依書名排序。 */
@@ -92,11 +102,16 @@ public class BookDAO {
     }
 
     /**
+<<<<<<< HEAD
      * 依書名／作者／類型組合條件查詢 （F5）
+=======
+     * 依書名／作者／類型組合條件查詢
+>>>>>>> b22fe71a1b34c09db551377502bd0c1a3d9444fa
      * 任一參數為 null 或空字串代表「該條件不限」。
      * SQL 骨架動態拼接，但值一律走佔位符。
      */
     public List<Book> search(String title, String author, BookType type) {
+<<<<<<< HEAD
         StringBuilder sql = new StringBuilder("SELECT * FROM books WHERE 1 = 1");
         List<Object> params = new ArrayList<>();
 
@@ -153,6 +168,9 @@ public class BookDAO {
         } catch (SQLException e) {
             throw new DataAccessException(errorMsg, e);
         }
+=======
+        return null;
+>>>>>>> b22fe71a1b34c09db551377502bd0c1a3d9444fa
     }
 
     /** 將目前 ResultSet 游標所在列轉為 Book 物件。 */

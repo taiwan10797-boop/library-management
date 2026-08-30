@@ -44,6 +44,7 @@ public class Member {
         return type.extraDays();
     }
 
+<<<<<<< HEAD
     /** 續借天數。 */
     public int renewalDays() {
         return type.renewalDays();
@@ -54,6 +55,8 @@ public class Member {
         return type.canRenew();
     }
 
+=======
+>>>>>>> b22fe71a1b34c09db551377502bd0c1a3d9444fa
     // ── getter / setter ─────────────────────────────────────
 
     public long getId() {
@@ -101,4 +104,8 @@ public class Member {
         return String.format("[%d] %s（%s，%s）上限 %d 本",
                 id, name, memberNo, type.label(), borrowLimit());
     }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> b22fe71a1b34c09db551377502bd0c1a3d9444fa
